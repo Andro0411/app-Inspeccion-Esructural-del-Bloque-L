@@ -462,7 +462,7 @@ const TIPOS = ['Fisuras','Grietas','Desprendimiento','Delaminación','Corrosión
 const ELEMENTOS = {
   'Viga':'Estructural','Viga perimetral':'Estructural','Columna':'Estructural','Losa':'Estructural',
   'Muro':'Estructural','Escalera':'Estructural','Rampa':'Estructural',
-  'Antepecho / parapeto':'No estructural','Junta':'No estructural','Otro':'No estructural'
+  'Antepecho / parapeto':'No estructural','Bordillo':'No estructural','Junta':'No estructural','Otro':'No estructural'
 };
 const SEV = ['Leve','Moderada','Severa'];
 const SEVC = { Leve:'lv', Moderada:'md', Severa:'sv' };
@@ -979,7 +979,11 @@ $('#json-in').onchange = async e => {
     const list = Array.isArray(data) ? data : data.danos;
     if (!Array.isArray(list)) throw new Error('archivo no válido');
     if (!confirm(`Importar ${list.length} fichas? Las que tengan el mismo id se reemplazan.`)) return;
-    for (const d of list) await store.save({ ...d, id: d.id || uid() });
+    let n = 0;
+    for (const d of list) {
+      await store.save({ ...d, id: d.id || uid() });
+      if (++n % 10 === 0) toast(`Importando… ${n} de ${list.length}`);
+    }
     if (data.proyecto && Object.keys(data.proyecto).length && confirm('El respaldo trae datos del proyecto. ¿Reemplazar los actuales?')) await store.saveProyecto(data.proyecto);
     toast(`${list.length} fichas importadas`, 'ok');
   } catch (err) { toast('No se pudo importar: ' + err.message, 'err'); }
