@@ -12,7 +12,7 @@
   --bg:#0e1114;--panel:#151a20;--panel2:#1b2129;--line:#29313b;--line2:#353f4b;
   --tx:#e7eaee;--mu:#8d97a5;--mu2:#5f6977;
   --ac:#e8b04a;--ac2:#f5c76e;
-  --lv:#3fb27f;--md:#ee8a3c;--sv:#ef5350;
+  --lv:#3fae7c;--md:#bf9126;--sv:#e5484d;color-scheme:dark;
   --r:10px;--mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -62,7 +62,7 @@ section.tab.on{display:block}
 .cnt b{display:block;font-size:20px;font-family:var(--mono)}
 .cnt span{font-size:11px;color:var(--mu)}
 .cnt.on{outline:2px solid var(--ac)}
-.cnt.lv b{color:var(--lv)}.cnt.md b{color:var(--md)}.cnt.sv b{color:var(--sv)}
+.cnt.lv b{color:#5cc896}.cnt.md b{color:#dcb04a}.cnt.sv b{color:#f06a6e}
 label.f{display:block;font-size:12px;color:var(--mu);margin:0 0 4px}
 .in,select.in,textarea.in{width:100%;background:#0f1318;border:1px solid var(--line2);border-radius:7px;padding:8px 10px;outline:none}
 .in:focus{border-color:var(--ac)}
@@ -83,9 +83,9 @@ textarea.in{min-height:64px;resize:vertical}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .code{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--ac2)}
 .badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid}
-.badge.lv{color:var(--lv);border-color:rgba(63,178,127,.4);background:rgba(63,178,127,.1)}
-.badge.md{color:var(--md);border-color:rgba(238,138,60,.4);background:rgba(238,138,60,.1)}
-.badge.sv{color:var(--sv);border-color:rgba(239,83,80,.45);background:rgba(239,83,80,.1)}
+.badge.lv{color:#5cc896;border-color:rgba(63,174,124,.45);background:rgba(63,174,124,.12)}
+.badge.md{color:#dcb04a;border-color:rgba(191,145,38,.5);background:rgba(191,145,38,.13)}
+.badge.sv{color:#f06a6e;border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.12)}
 .badge.na{color:var(--mu);border-color:var(--line2)}
 .meta{font-size:12.5px;color:var(--mu)}
 .meta b{color:var(--tx);font-weight:500}
@@ -144,7 +144,7 @@ table.t tr.click:hover td{background:var(--panel2)}
 .pdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:13px}
 .pdata div span{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(5,7,9,.72);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 14px}
+.modal{position:fixed;inset:0;background:rgba(5,7,9,.72);display:none;align-items:flex-start;justify-content:center;z-index:2147483640;overflow:auto;padding:30px 14px}
 .modal.on{display:flex}
 .dlg{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:100%;max-width:820px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .dlg.sm{max-width:480px}
@@ -167,8 +167,8 @@ table.t tr.click:hover td{background:var(--panel2)}
 .sevpick label{flex:1;text-align:center;padding:8px;border:1px solid var(--line2);border-radius:7px;cursor:pointer;font-weight:600;font-size:13px;background:#0f1318}
 .sevpick input{display:none}
 .sevpick label.lv:has(input:checked){border-color:var(--lv);color:var(--lv);background:rgba(63,178,127,.1)}
-.sevpick label.md:has(input:checked){border-color:var(--md);color:var(--md);background:rgba(238,138,60,.1)}
-.sevpick label.sv:has(input:checked){border-color:var(--sv);color:var(--sv);background:rgba(239,83,80,.1)}
+.sevpick label.md:has(input:checked){border-color:var(--md);color:#dcb04a;background:rgba(191,145,38,.13)}
+.sevpick label.sv:has(input:checked){border-color:var(--sv);color:#f06a6e;background:rgba(229,72,77,.12)}
 .sug{font-size:12px;color:var(--mu);margin-top:6px}
 .sug button{margin-left:6px}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -188,17 +188,93 @@ table.t tr.click:hover td{background:var(--panel2)}
 dl.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0;font-size:13px}
 dl.kv dt{color:var(--mu)}
 dl.kv dd{margin:0}
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2147483645;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
 .lightbox.on{display:flex}
 .lightbox img{max-width:100%;max-height:100%;border-radius:6px}
 .chooser{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
 .chooser button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 11px;border:1px solid var(--line2);border-radius:8px;background:#0f1318;cursor:pointer}
 .chooser button:hover{border-color:var(--ac)}
-.toasts{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;flex-direction:column;gap:8px}
+.toasts{position:fixed;right:16px;bottom:78px;z-index:2147483647;display:flex;flex-direction:column;gap:8px}
 .toast{background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--ac);padding:10px 14px;border-radius:8px;font-size:13px;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.err{border-left-color:var(--sv)}
 .toast.ok{border-left-color:var(--lv)}
-footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
+footer{padding:26px 20px 90px;color:var(--mu2);font-size:12px;text-align:center}
+/* guía del código */
+.codeguide{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+.codeguide summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:13px;list-style:none;display:flex;align-items:center;gap:8px}
+.codeguide summary::-webkit-details-marker{display:none}
+.codeguide summary::before{content:'▸';color:var(--ac);transition:transform .15s}
+.codeguide[open] summary::before{transform:rotate(90deg)}
+.cg-body{padding:4px 16px 16px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.cg-code{font:600 30px var(--mono);letter-spacing:1px;white-space:nowrap}
+.cg-code span{padding:0 2px;border-bottom:3px solid}
+.cg-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cg-part{background:var(--panel2);border:1px solid var(--line);border-top:3px solid;border-radius:8px;padding:9px 11px;font-size:12.5px;color:var(--mu)}
+.cg-part b{display:block;color:var(--tx);font-size:13px;margin-bottom:3px}
+.cg-part .mono{color:var(--tx)}
+.k1{border-color:#7aa7e0!important;color:#9cc0ee}.k2{border-color:#b48ee6!important;color:#c9adef}.k3{border-color:#5cc0c0!important;color:#7fd3d3}.k4{border-color:#d9d9d9!important;color:#eee}
+/* pin en tarjeta */
+.pinbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line2);border-radius:7px;padding:4px 8px;cursor:pointer;font-size:12px;color:var(--mu);margin-right:auto}
+.pinbtn:hover{border-color:var(--ac);color:var(--tx)}
+.pinbtn svg{width:14px;height:14px}
+.cfoot .spacer{margin-right:auto}
+/* plano */
+.plan-layout{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.plan-inner img{filter:grayscale(1) contrast(.85);opacity:.62}
+.sevf{display:inline-flex;gap:6px;flex-wrap:wrap}
+.sevf button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel2);border-radius:99px;padding:5px 11px;cursor:pointer;font-size:12.5px;color:var(--tx)}
+.sevf button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sevf button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.pin{transition:opacity .15s}
+.pin svg{transition:transform .15s;transform-origin:50% 100%}
+.pin.hl{z-index:5}
+.pin.hl svg{transform:scale(1.6)}
+.pin.hl::after{content:'';position:absolute;left:50%;top:9px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s ease-out infinite;pointer-events:none}
+.pin.hl .tip{display:block}
+.plan-inner.has-hl .pin:not(.hl){opacity:.35}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pin.hl::after{animation:none}}
+.plist{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);max-height:78vh;display:flex;flex-direction:column}
+.plist h4{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--mu)}
+.plist ul{list-style:none;margin:0;padding:6px;overflow:auto}
+.plist li button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:1px solid transparent;border-radius:7px;padding:7px 8px;cursor:pointer;color:var(--tx)}
+.plist li button:hover,.plist li button.on{background:var(--panel2);border-color:var(--line2)}
+.plist li button.on{border-color:var(--ac)}
+.plist .sw{width:9px;height:9px;border-radius:50%;flex:none}
+.plist .code{font-size:12.5px}
+.plist small{color:var(--mu);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist .txt{min-width:0}
+.plist .none{padding:14px;color:var(--mu);font-size:12.5px}
+/* resultados */
+.proy-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.mapbox{border-radius:8px;overflow:hidden;border:1px solid var(--line2);min-height:260px;position:relative}
+.mapbox iframe{border:0;width:100%;height:100%;min-height:260px;display:block}
+.mapbox a{position:absolute;right:8px;bottom:8px;background:rgba(11,14,17,.85);padding:4px 9px;border-radius:6px;font-size:12px;text-decoration:none}
+.chartgrid{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px;margin-bottom:14px}
+.donutwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{width:180px;height:180px;flex:none}
+.dleg{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.dleg div{display:flex;align-items:center;gap:8px}
+.dleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dleg b{font-family:var(--mono);margin-left:auto;padding-left:14px}
+.dleg span.pc{color:var(--mu);font-family:var(--mono);font-size:12px;width:44px;text-align:right}
+.stack .row{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:9px 0;font-size:12.5px}
+.stack .bar{display:flex;gap:2px;height:16px}
+.stack .seg{height:100%;border-radius:2px;min-width:3px;cursor:default}
+.stack .seg:first-child{border-radius:4px 2px 2px 4px}.stack .seg:last-child{border-radius:2px 4px 4px 2px}.stack .seg:only-child{border-radius:4px}
+.stack .n{font-family:var(--mono);text-align:right;color:var(--mu)}
+.stack .lab small{color:var(--mu);display:block;font-size:11px}
+.sleg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:4px}
+.sleg i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.bars .fill{background:#8a9bb0}
+.tt{position:fixed;z-index:2147483646;background:#0b0e11;border:1px solid var(--line2);border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;display:none;white-space:nowrap}
+@media (max-width:900px){
+  .plan-layout,.proy-grid,.chartgrid,.cg-body{grid-template-columns:1fr}
+  .cg-parts{grid-template-columns:1fr 1fr}
+  .cg-code{font-size:24px}
+  .plist{max-height:40vh}
+  .stack .row{grid-template-columns:110px 1fr 34px}
+}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   .side{position:static}
@@ -260,12 +336,25 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
         </div>
       </aside>
       <div>
+        <details class="codeguide" id="codeguide" open>
+          <summary>Cómo leer el código de cada daño</summary>
+          <div class="cg-body">
+            <div class="cg-code"><span class="k1">FO</span>-<span class="k2">P1</span>-<span class="k3">Ds</span><span class="k4">1</span></div>
+            <div class="cg-parts">
+              <div class="cg-part k1"><b>Fachada · FO</b>F de <i>fachada</i> + punto cardinal hacia donde mira: <span class="mono">N</span> norte (bambú del K), <span class="mono">E</span> este (bloque C), <span class="mono">S</span> sur (centro médico), <span class="mono">O</span> oeste (trasera).</div>
+              <div class="cg-part k2"><b>Planta · P1</b>P de <i>planta</i> + número de piso: <span class="mono">P1</span>, <span class="mono">P2</span>, <span class="mono">P3</span>. <span class="mono">C</span> = cubierta.</div>
+              <div class="cg-part k3"><b>Daño y cara · Ds</b>D de <i>daño</i> + cara del elemento: <span class="mono">s</span> superior, <span class="mono">i</span> inferior. Sin letra: cara lateral o visible.</div>
+              <div class="cg-part k4"><b>Número · 1</b>Consecutivo del daño dentro de esa fachada y planta.</div>
+            </div>
+          </div>
+        </details>
         <div class="toolbar">
           <div class="grow" id="f-info"></div>
           <select class="in" id="f-sort" style="width:auto">
-            <option value="ubic">Orden: planta → fachada → número</option>
-            <option value="sev">Orden: severidad</option>
-            <option value="rec">Orden: más recientes</option>
+            <option value="ubic">Ordenar por piso (P1 → P3)</option>
+            <option value="sev">Ordenar por severidad (severas primero)</option>
+            <option value="fach">Ordenar por fachada (N → E → S → O)</option>
+            <option value="rec">Ordenar por más recientes</option>
           </select>
         </div>
         <div class="grid" id="cards"></div>
@@ -288,14 +377,13 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
       </div>
       <label style="font-size:12.5px;color:var(--mu);display:flex;gap:6px;align-items:center"><input type="checkbox" id="p-codes"> Mostrar códigos</label>
       <div class="legend">
-        <span><i style="background:var(--lv)"></i>Leve</span>
-        <span><i style="background:var(--md)"></i>Moderada</span>
-        <span><i style="background:var(--sv)"></i>Severa</span>
+        <div class="sevf" id="p-sevf" role="group" aria-label="Filtrar pines por severidad"></div>
         <span id="p-count"></span>
       </div>
     </div>
     <div class="hint" id="p-hint"></div>
-    <div class="plan-scroll">
+    <div class="plan-layout">
+    <div class="plan-scroll" id="p-scroll">
       <div class="plan-frame" id="p-frame">
         <div class="flabel n">N · Fachada hacia el bambú del K (FN)</div>
         <div class="flabel e">E · Hacia el bloque C (FE)</div>
@@ -304,22 +392,26 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
         <div class="plan-inner" id="p-inner"><img id="p-img" alt="Plano de la planta"><div id="p-pins"></div></div>
       </div>
     </div>
+    <aside class="plist"><h4 id="pl-title">Daños en esta planta</h4><ul id="pl-list"></ul></aside>
+    </div>
     <p class="muted" style="font-size:12px;margin-top:8px">Fondo: planos de evacuación del bloque L. La orientación de las fachadas se tomó de la flecha de norte del plano; verifícala en campo.</p>
   </section>
 
   <!-- RESULTADOS -->
   <section class="tab" id="t-resultados">
-    <div class="box" style="margin-bottom:16px"><h4>Datos generales del proyecto</h4><div class="pdata" id="r-proy"></div></div>
+    <div class="box" style="margin-bottom:16px">
+      <h4>Datos generales del proyecto</h4>
+      <div class="proy-grid"><div class="pdata" id="r-proy"></div><div class="mapbox" id="r-map"></div></div>
+    </div>
     <div class="kpis" id="r-kpis"></div>
+    <div class="chartgrid">
+      <div class="box"><h4>Severidad de los daños</h4><div class="donutwrap" id="r-donut"></div></div>
+      <div class="box stack"><h4>Daños por fachada</h4><div class="sleg" id="r-sleg1"></div><div id="r-fach"></div></div>
+    </div>
     <div class="rgrid">
+      <div class="box stack"><h4>Daños por piso</h4><div class="sleg" id="r-sleg2"></div><div id="r-planta"></div></div>
       <div class="box bars"><h4>Daños por tipología</h4><div id="r-tipo"></div></div>
       <div class="box bars"><h4>Daños por elemento</h4><div id="r-elem"></div></div>
-      <div class="box"><h4>Fachada × planta (n.º de daños)</h4><div id="r-matrix"></div></div>
-      <div class="box"><h4>Severidad por fachada</h4><div id="r-sevfach"></div></div>
-    </div>
-    <div class="box" style="margin-top:14px">
-      <h4>Pendientes de completar</h4>
-      <div id="r-pend"></div>
     </div>
     <div class="box" style="margin-top:14px">
       <h4>Listado priorizado (severas primero)</h4>
@@ -332,7 +424,7 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
 <!-- MODAL: FORMULARIO -->
 <div class="modal" id="m-form">
   <div class="dlg">
-    <div class="dhead"><h3 id="fm-title">Nueva ficha de daño</h3><button class="x" data-close>×</button></div>
+    <div class="dhead"><h3 id="fm-title">Nueva ficha de daño</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
     <form class="dbody" id="fm" autocomplete="off">
       <div class="fgrid">
         <div class="sec">Identificación</div>
@@ -388,7 +480,7 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
 <!-- MODAL: VER FICHA -->
 <div class="modal" id="m-view">
   <div class="dlg">
-    <div class="dhead"><h3><span class="code" id="v-code"></span></h3><span id="v-badge"></span><button class="x" data-close>×</button></div>
+    <div class="dhead"><h3><span class="code" id="v-code"></span></h3><span id="v-badge"></span><button class="x" data-close aria-label="Cerrar">×</button></div>
     <div class="dbody" id="v-body"></div>
     <div class="dfoot">
       <button class="btn danger" id="v-del">Eliminar</button>
@@ -402,7 +494,7 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
 <!-- MODAL: ELEGIR FICHA PARA PIN -->
 <div class="modal" id="m-choose">
   <div class="dlg sm">
-    <div class="dhead"><h3>¿Qué daño va aquí?</h3><button class="x" data-close>×</button></div>
+    <div class="dhead"><h3>¿Qué daño va aquí?</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
     <div class="dbody"><div class="chooser" id="ch-list"></div></div>
   </div>
 </div>
@@ -410,7 +502,7 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
 <!-- MODAL: PROYECTO -->
 <div class="modal" id="m-proy">
   <div class="dlg sm">
-    <div class="dhead"><h3>Datos generales del proyecto</h3><button class="x" data-close>×</button></div>
+    <div class="dhead"><h3>Datos generales del proyecto</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
     <form class="dbody stack" id="pf">
       <div><label class="f">Nombre del proyecto</label><input class="in" name="nombre"></div>
       <div><label class="f">Ubicación de la estructura</label><input class="in" name="ubicacion"></div>
@@ -427,8 +519,9 @@ footer{padding:26px 20px;color:var(--mu2);font-size:12px;text-align:center}
   </div>
 </div>
 
+<div class="tt" id="tt"></div>
 <div class="lightbox" id="lb"><img alt=""></div>
-<div class="toasts" id="toasts"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
 <script type="module">
 /* =====================================================================
@@ -466,7 +559,7 @@ const ELEMENTOS = {
 };
 const SEV = ['Leve','Moderada','Severa'];
 const SEVC = { Leve:'lv', Moderada:'md', Severa:'sv' };
-const SEVCOL = { Leve:'#3fb27f', Moderada:'#ee8a3c', Severa:'#ef5350' };
+const SEVCOL = { Leve:'#3fae7c', Moderada:'#bf9126', Severa:'#e5484d' };
 const FOTOS = [
   ['general','Foto general','Contexto del elemento',true],
   ['detalle','Foto de detalle','Acercamiento al daño',true],
@@ -483,6 +576,7 @@ const today = () => new Date().toLocaleDateString('en-CA');
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
 const caraSuf = c => c === 's' ? 's' : c === 'i' ? 'i' : '';
 const codeOf = d => `${d.fachada}-${d.planta}-D${caraSuf(d.cara)}${d.num}`;
+const pinSvg = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="${c}" stroke="#0b0e11" stroke-width="1.4"/><circle cx="12" cy="9.3" r="3" fill="#0b0e11"/></svg>`;
 const numFmt = v => (v === '' || v == null) ? '' : String(v).replace('.', ',');
 function toast(msg, kind='') {
   const t = document.createElement('div'); t.className = 'toast ' + kind; t.textContent = msg;
@@ -544,7 +638,7 @@ if (store.mode === 'local') setConn('warn', 'Modo local (sin Firebase)');
 /* ---------- Estado ---------- */
 let danos = [];
 let proyecto = {};
-const ui = { tab: 'fichas', sev: '', planta: 'P1', mode: 'ver', zoom: 1, pendingPin: null, clickPos: null, editId: null, fotos: {}, numTouched: false, viewId: null };
+const ui = { tab: 'fichas', sev: '', planta: 'P1', mode: 'ver', zoom: 1, sevF: new Set(SEV), hl: null, pendingPin: null, clickPos: null, editId: null, fotos: {}, numTouched: false, viewId: null };
 
 /* ---------- Pestañas ---------- */
 function setTab(t) {
@@ -573,6 +667,7 @@ function sortDanos(a, mode) {
   const cmp = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
   if (mode === 'sev') return a.sort((x, y) => (SEV.indexOf(y.severidad) - SEV.indexOf(x.severidad)) || cmp(ord(x), ord(y)));
   if (mode === 'rec') return a.sort((x, y) => (y.actualizado || 0) - (x.actualizado || 0));
+  if (mode === 'fach') return a.sort((x, y) => (FACH_ORD.indexOf(x.fachada) - FACH_ORD.indexOf(y.fachada)) || cmp(ord(x), ord(y)));
   return a.sort((x, y) => cmp(ord(x), ord(y)));
 }
 function filtered() {
@@ -611,24 +706,23 @@ function renderFichas() {
     const fl = fotosList(d);
     const mos = fl.length ? `<div class="mosaic n${fl.length}" data-view="${d.id}">${fl.map(f => `<img loading="lazy" src="${f[2]}" alt="${esc(f[1])}">`).join('')}</div>`
                           : `<div class="mosaic empty" data-view="${d.id}">Sin fotos</div>`;
-    const ph = FOTOS.slice(0, 3).map((f, i) => `<i class="${d.fotos?.[f[0]] ? 'y' : ''}" title="${f[1]}">${'GDE'[i]}</i>`).join('');
     return `<article class="card">${mos}
       <div class="cbody">
         <div class="chead"><span class="code">${esc(codeOf(d))}</span>${badge(d.severidad)}</div>
-        <div class="meta"><b>${esc(d.elemento || '—')}</b> · ${esc(d.clase || '')} · ${esc(CARAS[d.cara] || '')}</div>
+        <div class="meta"><b>${esc(d.elemento || '—')}</b> · ${esc(d.clase || '')}</div>
         <div class="meta">${esc(PLANTAS[d.planta] || d.planta)} · ${esc(FACHADAS[d.fachada] || d.fachada)}</div>
         ${d.ubicacion ? `<div class="meta">${esc(d.ubicacion)}</div>` : ''}
         <div class="chips">${(d.tipologias || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
         ${extTxt(d) ? `<div class="meta mono" style="font-size:12px">${esc(extTxt(d))}</div>` : ''}
       </div>
-      <div class="cfoot"><span class="ph" title="Fotos: general, detalle, escala">${ph}</span>
-        <span class="pinmark">${d.pin ? '📍' : ''}</span>
+      <div class="cfoot">${d.pin && PLANOS[d.planta] ? `<button class="pinbtn" data-goto="${d.id}" aria-label="Ver ${esc(codeOf(d))} en el plano">${pinSvg(SEVCOL[d.severidad] || '#8d97a5')}Ver en plano</button>` : '<span class="spacer"></span>'}
         <button class="btn sm ghost" data-view="${d.id}">Ver</button>
         <button class="btn sm" data-edit="${d.id}">Editar</button>
       </div></article>`;
   }).join('');
   $$('#cards [data-view]').forEach(e => e.onclick = () => openView(e.dataset.view));
   $$('#cards [data-edit]').forEach(e => e.onclick = () => openForm(e.dataset.edit));
+  $$('#cards [data-goto]').forEach(e => e.onclick = () => goToPin(e.dataset.goto));
 }
 
 /* ---------- Modales ---------- */
@@ -796,19 +890,21 @@ function openView(id) {
   const fl = fotosList(d);
   $('#v-body').innerHTML = `<div class="vgrid">
     <div>${fl.length ? `<div class="vphotos">${fl.map(f => `<figure data-src="${f[2]}"><img src="${f[2]}" alt="${esc(f[1])}"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>` : '<div class="empty-state">Sin fotos</div>'}</div>
-    <dl class="kv">
-      <dt>Fachada</dt><dd>${esc(d.fachada)} · ${esc(FACHADAS[d.fachada] || '')}</dd>
-      <dt>Planta</dt><dd>${esc(PLANTAS[d.planta] || d.planta)}</dd>
-      <dt>Cara</dt><dd>${esc(CARAS[d.cara] || '')}</dd>
-      <dt>Elemento</dt><dd>${esc(d.elemento)} (${esc(d.clase)})${d.seccion ? ' · ' + esc(d.seccion) : ''}</dd>
-      <dt>Ubicación</dt><dd>${esc(d.ubicacion)}</dd>
-      <dt>Tipología</dt><dd><div class="chips">${(d.tipologias || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></dd>
-      <dt>Extensión</dt><dd class="mono">${esc(extTxt(d) || '—')}</dd>
-      <dt>Severidad</dt><dd>${esc(d.severidad || '—')}</dd>
-      <dt>Causa probable</dt><dd>${esc(d.causa || '—')}</dd>
-      <dt>Observaciones</dt><dd>${esc(d.obs || '—')}</dd>
-      <dt>Fecha</dt><dd>${esc(d.fecha)}${d.inspector ? ' · ' + esc(d.inspector) : ''}</dd>
-      <dt>En el plano</dt><dd>${d.pin ? 'Sí' : 'No'}</dd>
+    <dl class="kv">${[
+      ['Fachada', `${esc(d.fachada)} · ${esc(FACHADAS[d.fachada] || '')}`],
+      ['Planta', esc(PLANTAS[d.planta] || d.planta)],
+      ['Cara', esc(CARAS[d.cara] || '')],
+      ['Elemento', d.elemento ? `${esc(d.elemento)}${d.clase ? ` (${esc(d.clase)})` : ''}` : ''],
+      ['Sección', esc(d.seccion)],
+      ['Ubicación', esc(d.ubicacion)],
+      ['Tipología', (d.tipologias || []).length ? `<div class="chips">${d.tipologias.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''],
+      ['Extensión', esc(extTxt(d))],
+      ['Severidad', esc(d.severidad)],
+      ['Causa probable', esc(d.causa)],
+      ['Observaciones', esc(d.obs)],
+      ['Fecha', `${esc(d.fecha || '')}${d.inspector ? ' · ' + esc(d.inspector) : ''}`],
+      ['En el plano', d.pin ? 'Sí' : '']
+    ].filter(([, v]) => v && String(v).trim()).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}
     </dl></div>`;
   $$('#v-body figure').forEach(f => f.onclick = () => lightbox(f.dataset.src));
   $('#v-unpin').style.display = d.pin ? '' : 'none';
@@ -841,7 +937,32 @@ $$('#p-zoom button').forEach(b => b.onclick = () => {
   ui.zoom = +b.dataset.z; $$('#p-zoom button').forEach(x => x.classList.toggle('on', x === b)); renderPlano();
 });
 $('#p-codes').onchange = e => $('#p-frame').classList.toggle('show-codes', e.target.checked);
-const pinSvg = c => `<svg viewBox="0 0 24 24"><path d="M12 1.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="${c}" stroke="#0b0e11" stroke-width="1.4"/><circle cx="12" cy="9.3" r="3" fill="#0b0e11"/></svg>`;
+$('#p-sevf').innerHTML = SEV.map(s => `<button type="button" data-s="${s}" aria-pressed="true"><i style="background:${SEVCOL[s]}"></i>${s}</button>`).join('');
+$$('#p-sevf button').forEach(b => b.onclick = () => {
+  const s = b.dataset.s;
+  if (ui.sevF.has(s)) ui.sevF.delete(s); else ui.sevF.add(s);
+  if (!ui.sevF.size) SEV.forEach(x => ui.sevF.add(x));
+  $$('#p-sevf button').forEach(x => x.setAttribute('aria-pressed', ui.sevF.has(x.dataset.s)));
+  renderPlano();
+});
+function highlight(id, scroll) {
+  ui.hl = ui.hl === id && !scroll ? null : id;
+  $$('#p-pins .pin').forEach(p => p.classList.toggle('hl', p.dataset.id === ui.hl));
+  $('#p-inner').classList.toggle('has-hl', !!ui.hl);
+  $$('#pl-list button').forEach(b => b.classList.toggle('on', b.dataset.id === ui.hl));
+  if (ui.hl && scroll) {
+    const p = $(`#p-pins .pin[data-id="${ui.hl}"]`);
+    if (p) p.scrollIntoView({ block: 'center', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const li = $(`#pl-list button[data-id="${ui.hl}"]`); if (li) li.scrollIntoView({ block: 'nearest' });
+  }
+}
+function goToPin(id) {
+  const d = danos.find(x => x.id === id); if (!d || !d.pin) return;
+  ui.planta = d.planta; ui.sevF = new Set(SEV); $$('#p-sevf button').forEach(x => x.setAttribute('aria-pressed', 'true'));
+  ui.mode = 'ver'; ui.pendingPin = null; $$('#p-mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === 'ver'));
+  ui.hl = null; setTab('plano'); window.scrollTo({ top: 0 });
+  requestAnimationFrame(() => setTimeout(() => highlight(id, true), 60));
+}
 function renderPlano() {
   $$('#p-planta button').forEach(b => b.classList.toggle('on', b.dataset.p === ui.planta));
   const src = PLANOS[ui.planta];
@@ -852,7 +973,7 @@ function renderPlano() {
   if (!src) {
     $('#p-img').removeAttribute('src'); $('#p-img').style.display = 'none'; $('#p-pins').innerHTML = '';
     hint.className = 'hint on'; hint.textContent = 'No hay plano de cubierta. Los daños de cubierta se ven en Fichas y Resultados.';
-    $('#p-count').textContent = ''; return;
+    $('#p-count').textContent = ''; $('#pl-list').innerHTML = '<li class="none">Sin plano para esta planta.</li>'; return;
   }
   $('#p-img').style.display = ''; $('#p-img').src = src;
   $('#p-inner').classList.toggle('adding', ui.mode === 'add');
@@ -861,10 +982,22 @@ function renderPlano() {
     hint.className = 'hint on';
     hint.textContent = pend ? `Haz clic en el plano para ubicar ${codeOf(pend)}.` : 'Haz clic en el plano donde está el daño y luego elige la ficha.';
   } else hint.className = 'hint';
-  const here = danos.filter(d => d.planta === ui.planta && d.pin);
+  const here = sortDanos(danos.filter(d => d.planta === ui.planta && d.pin && ui.sevF.has(d.severidad || 'Leve')), 'sev');
   $('#p-count').textContent = `${here.length} en ${PLANTAS[ui.planta]}`;
-  $('#p-pins').innerHTML = here.map(d => `<div class="pin" data-id="${d.id}" style="left:${d.pin.x}%;top:${d.pin.y}%">${pinSvg(SEVCOL[d.severidad] || '#8d97a5')}<span class="tip">${esc(codeOf(d))}</span></div>`).join('');
-  $$('#p-pins .pin').forEach(p => p.onclick = e => { e.stopPropagation(); if (ui.mode === 'ver') openView(p.dataset.id); });
+  $('#pl-title').textContent = `Daños en ${PLANTAS[ui.planta]} (${here.length})`;
+  if (ui.hl && !here.some(d => d.id === ui.hl)) ui.hl = null;
+  $('#pl-list').innerHTML = here.length ? here.map(d => `<li><button type="button" data-id="${d.id}" class="${d.id === ui.hl ? 'on' : ''}"><span class="sw" style="background:${SEVCOL[d.severidad] || '#8d97a5'}"></span><span class="txt"><span class="code">${esc(codeOf(d))}</span><small>${esc(d.elemento || '')} · ${esc((d.tipologias || []).slice(0, 2).join(', '))}</small></span></button></li>`).join('')
+    : '<li class="none">Ningún daño ubicado con estos filtros.</li>';
+  $$('#pl-list button').forEach(b => {
+    b.onclick = () => highlight(b.dataset.id, true);
+    b.ondblclick = () => openView(b.dataset.id);
+  });
+  $('#p-pins').innerHTML = here.map(d => `<div class="pin${d.id === ui.hl ? ' hl' : ''}" role="button" tabindex="0" aria-label="${esc(codeOf(d))}, ${esc(d.severidad || '')}" data-id="${d.id}" style="left:${d.pin.x}%;top:${d.pin.y}%">${pinSvg(SEVCOL[d.severidad] || '#8d97a5')}<span class="tip">${esc(codeOf(d))}</span></div>`).join('');
+  $('#p-inner').classList.toggle('has-hl', !!ui.hl);
+  $$('#p-pins .pin').forEach(p => {
+    p.onclick = e => { e.stopPropagation(); if (ui.mode !== 'ver') return; if (ui.hl === p.dataset.id) openView(p.dataset.id); else highlight(p.dataset.id, false); };
+    p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } };
+  });
 }
 $('#p-inner').addEventListener('click', e => {
   if (ui.mode !== 'add' || !PLANOS[ui.planta]) return;
@@ -888,44 +1021,69 @@ async function setPin(d, pos) {
 }
 
 /* ---------- Resultados ---------- */
+function mapEmbed(coords) {
+  const m = String(coords || '').match(/(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/);
+  if (!m) return '<div class="muted" style="padding:16px">Agrega las coordenadas en “Datos del proyecto” para ver el mapa.</div>';
+  const lat = (+m[1]).toFixed(6), lon = (+m[2]).toFixed(6);
+  return `<iframe title="Ubicación del bloque L en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${lat},${lon}&z=18&t=k&output=embed"></iframe><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>`;
+}
+let mapKey = '';
+const tt = $('#tt');
+function bindTips(root) {
+  $$('[data-tip]', root).forEach(el => {
+    el.onmousemove = e => { tt.textContent = el.dataset.tip; tt.style.display = 'block'; tt.style.left = Math.min(e.clientX + 12, innerWidth - tt.offsetWidth - 8) + 'px'; tt.style.top = (e.clientY - 34) + 'px'; };
+    el.onmouseleave = () => tt.style.display = 'none';
+  });
+}
+function donut(counts, total) {
+  const R = 70, C = 2 * Math.PI * R, gap = total > 1 ? 3 : 0;
+  let off = 0, arcs = '';
+  SEV.forEach(s => {
+    const v = counts[s]; if (!v) return;
+    const len = v / total * C;
+    arcs += `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${SEVCOL[s]}" stroke-width="26" stroke-dasharray="${Math.max(len - gap, 1)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)" data-tip="${s}: ${v} (${Math.round(v / total * 100)} %)"/>`;
+    off += len;
+  });
+  return `<svg class="donut" viewBox="0 0 180 180" role="img" aria-label="Severidad: ${SEV.map(s => `${s} ${counts[s]}`).join(', ')}">${total ? arcs : `<circle cx="90" cy="90" r="${R}" fill="none" stroke="#29313b" stroke-width="26"/>`}
+    <text x="90" y="88" text-anchor="middle" fill="#e7eaee" style="font:600 30px 'IBM Plex Mono',monospace">${total}</text>
+    <text x="90" y="110" text-anchor="middle" fill="#8d97a5" style="font:12px 'IBM Plex Sans',sans-serif">daños</text></svg>
+    <div class="dleg">${SEV.slice().reverse().map(s => `<div><i style="background:${SEVCOL[s]}"></i>${s}<b>${counts[s]}</b><span class="pc">${total ? Math.round(counts[s] / total * 100) : 0} %</span></div>`).join('')}</div>`;
+}
+function stacked(el, rows) {
+  const max = Math.max(1, ...rows.map(r => r.total));
+  $(el).innerHTML = rows.map(r => `<div class="row"><span class="lab">${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span>
+    <div class="bar" style="width:${r.total / max * 100}%">${SEV.map(s => r.c[s] ? `<div class="seg" style="flex:${r.c[s]};background:${SEVCOL[s]}" data-tip="${esc(r.label)} · ${s}: ${r.c[s]}"></div>` : '').join('')}</div>
+    <span class="n">${r.total}</span></div>`).join('');
+  bindTips($(el));
+}
 function bars(el, pairs) {
   const max = Math.max(1, ...pairs.map(p => p[1]));
-  $(el).innerHTML = pairs.map(([k, n]) => `<div class="row"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${n / max * 100}%"></div></div><span class="n">${n}</span></div>`).join('') || '<div class="muted">Sin datos</div>';
+  $(el).innerHTML = pairs.map(([k, n]) => `<div class="row" data-tip="${esc(k)}: ${n}"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${n / max * 100}%"></div></div><span class="n">${n}</span></div>`).join('') || '<div class="muted">Sin datos</div>';
+  bindTips($(el));
 }
+const slegHTML = SEV.map(s => `<span><i style="background:${SEVCOL[s]}"></i>${s}</span>`).join('');
 function renderResultados() {
   const p = proyecto;
-  const pf = [['Proyecto', p.nombre], ['Ubicación', p.ubicacion], ['Fecha', p.fecha], ['Tipo de estructura', p.tipo], ['Uso', p.uso], ['Edad aproximada', p.edad], ['Coordenadas', p.coords], ['Integrantes', (p.integrantes || '').split('\n').filter(Boolean).join(', ')]];
-  $('#r-proy').innerHTML = pf.map(([k, v]) => `<div><span>${k}</span>${esc(v || '—')}</div>`).join('') + `<div><button class="btn sm" onclick="document.getElementById('b-proyecto').click()">Editar datos</button></div>`;
-  const n = danos.length, sev = s => danos.filter(d => d.severidad === s).length;
+  const pf = [['Proyecto', p.nombre], ['Ubicación', p.ubicacion], ['Fecha', p.fecha], ['Tipo de estructura', p.tipo], ['Uso', p.uso], ['Edad aproximada', p.edad], ['Integrantes', (p.integrantes || '').split('\n').filter(Boolean).join(', ')]];
+  $('#r-proy').innerHTML = pf.filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('') + `<div><button class="btn sm" onclick="document.getElementById('b-proyecto').click()">Editar datos</button></div>`;
+  if (mapKey !== (p.coords || '')) { mapKey = p.coords || ''; $('#r-map').innerHTML = mapEmbed(p.coords); }
+  const n = danos.length, cnt = f => { const c = { Leve: 0, Moderada: 0, Severa: 0 }; danos.filter(f).forEach(d => { if (c[d.severidad] != null) c[d.severidad]++; }); return c; };
+  const all = cnt(() => true);
   const acero = danos.filter(d => (d.tipologias || []).some(t => t === 'Corrosión del acero' || t === 'Exposición del refuerzo')).length;
   const est = danos.filter(d => d.clase === 'Estructural').length;
-  const comp = danos.filter(d => d.fotos?.general && d.fotos?.detalle).length;
   $('#r-kpis').innerHTML = [
-    [n, 'Daños registrados'], [sev('Severa'), 'Severos', 'sv'], [sev('Moderada'), 'Moderados', 'md'], [sev('Leve'), 'Leves', 'lv'],
-    [acero, 'Con acero corroído o expuesto'], [est, 'En elementos estructurales'], [n ? Math.round(comp / n * 100) + '%' : '—', 'Con foto general y de detalle']
-  ].map(([v, t, c]) => `<div class="kpi"><b style="${c ? `color:var(--${c})` : ''}">${v}</b><span>${t}</span></div>`).join('');
-  const count = (fn, keys) => keys.map(k => [k, danos.filter(d => fn(d, k)).length]);
-  bars('#r-tipo', count((d, k) => (d.tipologias || []).includes(k), TIPOS).sort((a, b) => b[1] - a[1]));
-  bars('#r-elem', count((d, k) => d.elemento === k, Object.keys(ELEMENTOS)).filter(x => x[1]).sort((a, b) => b[1] - a[1]));
-  const mx = Math.max(1, ...FACH_ORD.flatMap(f => PLANTA_ORD.map(pl => danos.filter(d => d.fachada === f && d.planta === pl).length)));
-  const cell = v => `<td class="c"><span class="heat" style="background:rgba(232,176,74,${v ? 0.12 + 0.6 * v / mx : 0})">${v || '·'}</span></td>`;
-  $('#r-matrix').innerHTML = `<table class="t"><tr><th></th>${PLANTA_ORD.map(pl => `<th class="c">${pl}</th>`).join('')}<th class="c">Total</th></tr>` +
-    FACH_ORD.map(f => `<tr><td>${f}</td>${PLANTA_ORD.map(pl => cell(danos.filter(d => d.fachada === f && d.planta === pl).length)).join('')}<td class="c">${danos.filter(d => d.fachada === f).length}</td></tr>`).join('') + '</table>';
-  $('#r-sevfach').innerHTML = `<table class="t"><tr><th></th>${SEV.map(s => `<th class="c" style="color:${SEVCOL[s]}">${s}</th>`).join('')}</tr>` +
-    FACH_ORD.map(f => `<tr><td>${f} <span class="muted" style="font-size:11px">${esc(FACHADAS[f].split('—')[1] || '')}</span></td>${SEV.map(s => `<td class="c">${danos.filter(d => d.fachada === f && d.severidad === s).length || '·'}</td>`).join('')}</tr>`).join('') + '</table>';
-  const pend = sortDanos(danos.slice(), 'ubic').map(d => {
-    const f = [];
-    if (!d.fotos?.general) f.push('foto general'); if (!d.fotos?.detalle) f.push('foto de detalle'); if (!d.fotos?.escala) f.push('foto con escala');
-    if (!d.severidad) f.push('severidad'); if (!d.pin && d.planta !== 'C') f.push('ubicación en plano');
-    if (!d.longitud && !d.area && !d.ancho) f.push('extensión');
-    return f.length ? [d, f] : null;
-  }).filter(Boolean);
-  $('#r-pend').innerHTML = pend.length ? `<table class="t">${pend.map(([d, f]) => `<tr class="click" data-id="${d.id}"><td class="mono" style="width:150px">${esc(codeOf(d))}</td><td class="muted">${f.join(', ')}</td></tr>`).join('')}</table>`
-    : `<div class="muted">${n ? 'Todo completo.' : 'Sin datos.'}</div>`;
+    [n, 'Daños registrados'], [all.Severa, 'Severos', '#f06a6e'], [acero, 'Con acero corroído o expuesto'], [est, 'En elementos estructurales']
+  ].map(([v, t, c]) => `<div class="kpi"><b style="${c ? `color:${c}` : ''}">${v}</b><span>${t}</span></div>`).join('');
+  $('#r-donut').innerHTML = donut(all, all.Leve + all.Moderada + all.Severa); bindTips($('#r-donut'));
+  $('#r-sleg1').innerHTML = $('#r-sleg2').innerHTML = slegHTML;
+  stacked('#r-fach', FACH_ORD.map(f => { const c = cnt(d => d.fachada === f); return { label: f, sub: FACHADAS[f].split('—')[1]?.trim(), c, total: c.Leve + c.Moderada + c.Severa }; }));
+  stacked('#r-planta', PLANTA_ORD.map(pl => { const c = cnt(d => d.planta === pl); return { label: PLANTAS[pl], c, total: c.Leve + c.Moderada + c.Severa }; }).filter(r => r.total));
+  bars('#r-tipo', TIPOS.map(k => [k, danos.filter(d => (d.tipologias || []).includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]));
+  bars('#r-elem', Object.keys(ELEMENTOS).map(k => [k, danos.filter(d => d.elemento === k).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]));
   const pri = sortDanos(danos.slice(), 'sev');
-  $('#r-list').innerHTML = `<tr><th>Código</th><th>Elemento</th><th>Tipología</th><th>Extensión</th><th>Severidad</th></tr>` +
-    pri.map(d => `<tr class="click" data-id="${d.id}"><td class="mono">${esc(codeOf(d))}</td><td>${esc(d.elemento)}</td><td>${esc((d.tipologias || []).join(', '))}</td><td class="mono">${esc(extTxt(d))}</td><td>${badge(d.severidad)}</td></tr>`).join('');
-  $$('#t-resultados tr.click').forEach(r => r.onclick = () => openView(r.dataset.id));
+  $('#r-list').innerHTML = `<tr><th>Código</th><th>Elemento</th><th>Tipología</th><th>Severidad</th></tr>` +
+    pri.map(d => `<tr class="click" data-id="${d.id}" tabindex="0"><td class="mono">${esc(codeOf(d))}</td><td>${esc(d.elemento)}</td><td>${esc((d.tipologias || []).join(', '))}</td><td>${badge(d.severidad)}</td></tr>`).join('');
+  $$('#t-resultados tr.click').forEach(r => { r.onclick = () => openView(r.dataset.id); r.onkeydown = e => { if (e.key === 'Enter') openView(r.dataset.id); }; });
 }
 
 /* ---------- Proyecto ---------- */
