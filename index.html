@@ -227,6 +227,7 @@ footer{padding:26px 20px 90px;color:var(--mu2);font-size:12px;text-align:center}
 .sevf button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
 .pin{transition:opacity .15s}
 .pin svg{transition:transform .15s;transform-origin:50% 100%}
+.pin::before{content:'';position:absolute;inset:-6px}
 .pin.hl{z-index:5}
 .pin.hl svg{transform:scale(1.6)}
 .pin.hl::after{content:'';position:absolute;left:50%;top:9px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s ease-out infinite;pointer-events:none}
@@ -394,7 +395,7 @@ footer{padding:26px 20px 90px;color:var(--mu2);font-size:12px;text-align:center}
     </div>
     <aside class="plist"><h4 id="pl-title">Daños en esta planta</h4><ul id="pl-list"></ul></aside>
     </div>
-    <p class="muted" style="font-size:12px;margin-top:8px">Fondo: planos de evacuación del bloque L. La orientación de las fachadas se tomó de la flecha de norte del plano; verifícala en campo.</p>
+    <p class="muted" style="font-size:12px;margin-top:8px">Fondo: planos de evacuación del bloque L.</p>
   </section>
 
   <!-- RESULTADOS -->
@@ -550,6 +551,7 @@ const FACHADAS = {
 const FACH_ORD = ['FN','FE','FS','FO'];
 const PLANTAS = { P1:'Planta 1', P2:'Planta 2', P3:'Planta 3', C:'Cubierta' };
 const PLANTA_ORD = ['P1','P2','P3','C'];
+const PLANTA_PLANO = ['P1','P2','P3']; // la cubierta no tiene plano
 const CARAS = { s:'Superior (Ds)', i:'Inferior (Di)', l:'Lateral / cara visible (D)' };
 const TIPOS = ['Fisuras','Grietas','Desprendimiento','Delaminación','Corrosión del acero','Eflorescencia','Humedad','Exposición del refuerzo','Segregación','Hormigueros'];
 const ELEMENTOS = {
@@ -925,7 +927,7 @@ $('#v-pin').onclick = () => {
 };
 
 /* ---------- Plano ---------- */
-$('#p-planta').innerHTML = PLANTA_ORD.map(k => `<button data-p="${k}">${k === 'C' ? 'Cubierta' : PLANTAS[k]}</button>`).join('');
+$('#p-planta').innerHTML = PLANTA_PLANO.map(k => `<button data-p="${k}">${PLANTAS[k]}</button>`).join('');
 $$('#p-planta button').forEach(b => b.onclick = () => { ui.planta = b.dataset.p; renderPlano(); });
 function setMode(m) {
   ui.mode = m; if (m === 'ver') ui.pendingPin = null;
@@ -956,6 +958,15 @@ function highlight(id, scroll) {
     const li = $(`#pl-list button[data-id="${ui.hl}"]`); if (li) li.scrollIntoView({ block: 'nearest' });
   }
 }
+function clearSel() {
+  if (!ui.hl) return;
+  ui.hl = null;
+  $$('#p-pins .pin').forEach(p => p.classList.remove('hl'));
+  $('#p-inner').classList.remove('has-hl');
+  $$('#pl-list button').forEach(b => b.classList.remove('on'));
+}
+$('#p-scroll').addEventListener('click', e => { if (ui.mode === 'ver' && !e.target.closest('.pin')) clearSel(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.hl) clearSel(); });
 function goToPin(id) {
   const d = danos.find(x => x.id === id); if (!d || !d.pin) return;
   ui.planta = d.planta; ui.sevF = new Set(SEV); $$('#p-sevf button').forEach(x => x.setAttribute('aria-pressed', 'true'));
@@ -964,6 +975,7 @@ function goToPin(id) {
   requestAnimationFrame(() => setTimeout(() => highlight(id, true), 60));
 }
 function renderPlano() {
+  if (!PLANTA_PLANO.includes(ui.planta)) ui.planta = 'P1';
   $$('#p-planta button').forEach(b => b.classList.toggle('on', b.dataset.p === ui.planta));
   const src = PLANOS[ui.planta];
   const frame = $('#p-frame');
@@ -972,7 +984,7 @@ function renderPlano() {
   const hint = $('#p-hint');
   if (!src) {
     $('#p-img').removeAttribute('src'); $('#p-img').style.display = 'none'; $('#p-pins').innerHTML = '';
-    hint.className = 'hint on'; hint.textContent = 'No hay plano de cubierta. Los daños de cubierta se ven en Fichas y Resultados.';
+    hint.className = 'hint on'; hint.textContent = 'No hay plano para esta planta.';
     $('#p-count').textContent = ''; $('#pl-list').innerHTML = '<li class="none">Sin plano para esta planta.</li>'; return;
   }
   $('#p-img').style.display = ''; $('#p-img').src = src;
@@ -989,7 +1001,7 @@ function renderPlano() {
   $('#pl-list').innerHTML = here.length ? here.map(d => `<li><button type="button" data-id="${d.id}" class="${d.id === ui.hl ? 'on' : ''}"><span class="sw" style="background:${SEVCOL[d.severidad] || '#8d97a5'}"></span><span class="txt"><span class="code">${esc(codeOf(d))}</span><small>${esc(d.elemento || '')} · ${esc((d.tipologias || []).slice(0, 2).join(', '))}</small></span></button></li>`).join('')
     : '<li class="none">Ningún daño ubicado con estos filtros.</li>';
   $$('#pl-list button').forEach(b => {
-    b.onclick = () => highlight(b.dataset.id, true);
+    b.onclick = () => { if (ui.hl === b.dataset.id) clearSel(); else highlight(b.dataset.id, true); };
     b.ondblclick = () => openView(b.dataset.id);
   });
   $('#p-pins').innerHTML = here.map(d => `<div class="pin${d.id === ui.hl ? ' hl' : ''}" role="button" tabindex="0" aria-label="${esc(codeOf(d))}, ${esc(d.severidad || '')}" data-id="${d.id}" style="left:${d.pin.x}%;top:${d.pin.y}%">${pinSvg(SEVCOL[d.severidad] || '#8d97a5')}<span class="tip">${esc(codeOf(d))}</span></div>`).join('');
